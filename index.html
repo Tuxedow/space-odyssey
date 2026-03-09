@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太空漫游：人类太空探索发展史</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #000000;
+            --bg-deep: #0a0a1a;
+            --amber: #d4a574;
+            --amber-glow: #e8c194;
+            --cold-white: #e8e8e8;
+            --star-blue: #1a3a5c;
+            --text-silver: #b8b8b8;
+            --hal-red: #ff3333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-silver);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Starfield Background */
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* CRT Scanline Effect */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.1) 0px,
+                rgba(0, 0, 0, 0.1) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            opacity: 0.3;
+        }
+
+        /* Header */
+        .header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            background: radial-gradient(ellipse at center, var(--bg-deep) 0%, var(--bg-dark) 70%);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+
+        .title-container {
+            text-align: center;
+        }
+
+        .main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            font-weight: 900;
+            color: var(--cold-white);
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            text-shadow: 0 0 30px rgba(212, 165, 116, 0.5);
+            overflow: hidden;
+        }
+
+        .main-title .typing {
+            display: inline-block;
+            border-right: 3px solid var(--amber);
+            animation: blink 0.7s step-end infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(0.8rem, 2vw, 1.2rem);
+            color: var(--amber);
+            letter-spacing: 0.5em;
+            margin-top: 2rem;
+            opacity: 0;
+            animation: fadeIn 2s ease-out 2s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            animation: fadeIn 2s ease-out 3s forwards;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            color: var(--text-silver);
+        }
+
+        .scroll-arrow {
+            width: 20px;
+            height: 20px;
+            border-right: 2px solid var(--amber);
+            border-bottom: 2px solid var(--amber);
+            transform: rotate(45deg);
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: rotate(45deg) translateY(0); }
+            50% { transform: rotate(45deg) translateY(10px); }
+        }
+
+        /* Era Sections */
+        .era-section {
+            position: relative;
+            z-index: 1;
+            padding: 80px 20px;
+            min-height: 100vh;
+        }
+
+        .era-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .era-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--amber);
+            letter-spacing: 0.3em;
+            position: relative;
+            display: inline-block;
+        }
+
+        .era-title::before,
+        .era-title::after {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.8rem;
+            color: var(--amber);
+            opacity: 0.6;
+        }
+
+        .era-title::before { left: -40px; }
+        .era-title::after { right: -40px; }
+
+        .era-period {
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            color: var(--text-silver);
+            margin-top: 10px;
+            letter-spacing: 0.2em;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                var(--amber) 5%,
+                var(--amber) 95%,
+                transparent 100%
+            );
+            box-shadow: 0 0 20px var(--amber), 0 0 40px rgba(212, 165, 116, 0.3);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: calc(50% + 40px);
+            position: relative;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: calc(50% + 40px);
+            transform: translateX(50px);
+        }
+
+        .timeline-item:nth-child(even).visible {
+            transform: translateX(0);
+        }
+
+        .timeline-node {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--bg-dark);
+            border: 3px solid var(--amber);
+            border-radius: 50%;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-node::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: var(--amber);
+            border-radius: 50%;
+            animation: nodePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes nodePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 165, 116, 0.5); }
+            50% { box-shadow: 0 0 0 10px rgba(212, 165, 116, 0); }
+        }
+
+        .timeline-item:hover .timeline-node {
+            background: var(--amber);
+            box-shadow: 0 0 30px var(--amber);
+        }
+
+        /* Event Card */
+        .event-card {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(10, 10, 26, 0.85);
+            border: 1px solid var(--amber);
+            padding: 0;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            background: linear-gradient(135deg, var(--amber) 0%, transparent 50%, var(--amber) 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 40px rgba(212, 165, 116, 0.3), 0 0 20px rgba(212, 165, 116, 0.2);
+        }
+
+        .event-card:hover::before {
+            opacity: 0.5;
+        }
+
+        /* Spacecraft Image Area */
+        .spacecraft-image {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(135deg, rgba(26, 58, 92, 0.8) 0%, rgba(10, 10, 26, 0.9) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(212, 165, 116, 0.3);
+        }
+
+        .spacecraft-image svg {
+            width: 80px;
+            height: 80px;
+            opacity: 0.9;
+            filter: drop-shadow(0 0 10px rgba(212, 165, 116, 0.5));
+        }
+
+        .spacecraft-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(to top, rgba(10, 10, 26, 0.8), transparent);
+        }
+
+        .event-content {
+            padding: 20px;
+        }
+
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .event-year {
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            color: var(--amber);
+            font-weight: bold;
+        }
+
+        .country-badge {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border: 1px solid var(--star-blue);
+            color: var(--star-blue);
+            border-radius: 3px;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        .event-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--cold-white);
+            margin-bottom: 6px;
+            letter-spacing: 0.05em;
+        }
+
+        .spacecraft-name {
+            font-size: 0.8rem;
+            color: var(--amber);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .spacecraft-name::before {
+            content: '◇';
+            font-size: 0.6rem;
+        }
+
+        .event-person {
+            font-size: 0.85rem;
+            color: var(--star-blue);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .event-person .person-icon {
+            width: 22px;
+            height: 22px;
+            background: var(--amber);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-dark);
+            font-weight: bold;
+            font-size: 0.65rem;
+        }
+
+        .event-description {
+            font-size: 0.85rem;
+            color: var(--text-silver);
+            line-height: 1.5;
+            border-top: 1px solid rgba(212, 165, 116, 0.3);
+            padding-top: 10px;
+        }
+
+        .milestone-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--amber);
+            color: var(--bg-dark);
+            padding: 4px 10px;
+            font-size: 0.65rem;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.1em;
+            font-weight: bold;
+            z-index: 5;
+        }
+
+        /* Future Events */
+        .future-section {
+            background: linear-gradient(180deg, var(--bg-deep) 0%, rgba(26, 58, 92, 0.3) 100%);
+        }
+
+        .timeline-item.future .timeline-node {
+            border-color: var(--star-blue);
+        }
+
+        .timeline-item.future .timeline-node::before {
+            background: var(--star-blue);
+            animation: nodePulseBlue 2s ease-in-out infinite;
+        }
+
+        @keyframes nodePulseBlue {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(26, 58, 92, 0.5); }
+            50% { box-shadow: 0 0 0 10px rgba(26, 58, 92, 0); }
+        }
+
+        .timeline-item.future .event-card {
+            border-color: var(--star-blue);
+        }
+
+        .timeline-item.future .event-year {
+            color: var(--star-blue);
+        }
+
+        .timeline-item.future .spacecraft-name::before {
+            color: var(--star-blue);
+        }
+
+        .timeline-item.future .country-badge {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .timeline-item.future .event-card:hover {
+            box-shadow: 0 10px 40px rgba(26, 58, 92, 0.4), 0 0 20px rgba(26, 58, 92, 0.3);
+        }
+
+        .timeline-item.future .milestone-badge {
+            background: var(--star-blue);
+            color: var(--cold-white);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--bg-deep);
+            border: 2px solid var(--amber);
+            max-width: 650px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            background: transparent;
+            border: 1px solid var(--amber);
+            color: var(--amber);
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--amber);
+            color: var(--bg-dark);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, rgba(26, 58, 92, 0.8) 0%, rgba(10, 10, 26, 0.9) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(212, 165, 116, 0.3);
+        }
+
+        .modal-image svg {
+            width: 100px;
+            height: 100px;
+            opacity: 0.9;
+            filter: drop-shadow(0 0 15px rgba(212, 165, 116, 0.5));
+        }
+
+        .modal-header {
+            padding: 25px 30px 15px;
+            border-bottom: 1px solid rgba(212, 165, 116, 0.3);
+        }
+
+        .modal-year-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .modal-year {
+            font-family: 'Courier New', monospace;
+            font-size: 1.8rem;
+            color: var(--amber);
+        }
+
+        .modal-country {
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border: 1px solid var(--amber);
+            color: var(--amber);
+            border-radius: 3px;
+        }
+
+        .modal-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--cold-white);
+            margin-bottom: 5px;
+        }
+
+        .modal-spacecraft {
+            font-size: 0.9rem;
+            color: var(--amber);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .modal-spacecraft::before {
+            content: '◇';
+            font-size: 0.6rem;
+        }
+
+        .modal-body {
+            padding: 25px 30px;
+        }
+
+        .modal-person {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(212, 165, 116, 0.2);
+        }
+
+        .modal-person-avatar {
+            width: 55px;
+            height: 55px;
+            background: var(--amber);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-dark);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .modal-person-info h4 {
+            color: var(--cold-white);
+            font-size: 1.05rem;
+            margin-bottom: 3px;
+        }
+
+        .modal-person-info p {
+            color: var(--text-silver);
+            font-size: 0.85rem;
+        }
+
+        .modal-description {
+            color: var(--text-silver);
+            line-height: 1.8;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .modal-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .stat-item {
+            background: rgba(212, 165, 116, 0.08);
+            padding: 12px;
+            border: 1px solid rgba(212, 165, 116, 0.2);
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-silver);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            color: var(--amber);
+            margin-top: 4px;
+        }
+
+        /* Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border: 2px solid var(--amber);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-dot::before {
+            content: attr(data-label);
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.75rem;
+            color: var(--amber);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.1em;
+        }
+
+        .nav-dot:hover::before {
+            opacity: 1;
+        }
+
+        .nav-dot.active {
+            background: var(--amber);
+            box-shadow: 0 0 15px var(--amber);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid rgba(212, 165, 116, 0.2);
+        }
+
+        .footer-quote {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--amber);
+            margin-bottom: 20px;
+            letter-spacing: 0.2em;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            color: var(--text-silver);
+        }
+
+        /* HAL Style Elements */
+        .hal-border {
+            border: 1px solid var(--amber);
+            position: relative;
+        }
+
+        .hal-border::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border: 1px solid transparent;
+            border-image: linear-gradient(45deg, var(--amber), transparent, var(--amber)) 1;
+            opacity: 0.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                padding-left: 60px;
+                padding-right: 0;
+                justify-content: flex-start;
+            }
+
+            .timeline-node {
+                left: 20px;
+            }
+
+            .nav-dots {
+                display: none;
+            }
+
+            .era-title::before,
+            .era-title::after {
+                display: none;
+            }
+
+            .modal-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .spacecraft-image {
+                height: 120px;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Starfield Background -->
+    <div id="starfield"></div>
+
+    <!-- CRT Scanlines -->
+    <div class="scanlines"></div>
+
+    <!-- Navigation Dots -->
+    <nav class="nav-dots">
+        <button class="nav-dot active" data-section="past" data-label="历史"></button>
+        <button class="nav-dot" data-section="present" data-label="现在"></button>
+        <button class="nav-dot" data-section="future" data-label="未来"></button>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="title-container">
+            <h1 class="main-title">
+                <span class="typing" id="title-text"></span>
+            </h1>
+            <p class="subtitle">SPACE ODYSSEY: HUMANITY'S JOURNEY</p>
+        </div>
+        <div class="scroll-indicator">
+            <span>SCROLL TO EXPLORE</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </header>
+
+    <!-- Past Era -->
+    <section class="era-section past-section" id="past">
+        <div class="era-header fade-in-section">
+            <h2 class="era-title">历史篇章</h2>
+            <p class="era-period">1957 - 1999</p>
+        </div>
+
+        <div class="timeline">
+            <!-- 1957: Sputnik 1 -->
+            <div class="timeline-item" data-year="1957">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <span class="milestone-badge">里程碑</span>
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="25" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="50" r="18" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <circle cx="50" cy="50" r="10" fill="#d4a574" opacity="0.6"/>
+                            <line x1="25" y1="50" x2="10" y2="50" stroke="#d4a574" stroke-width="2"/>
+                            <line x1="75" y1="50" x2="90" y2="50" stroke="#d4a574" stroke-width="2"/>
+                            <line x1="50" y1="25" x2="50" y2="10" stroke="#d4a574" stroke-width="2"/>
+                            <line x1="50" y1="75" x2="50" y2="90" stroke="#d4a574" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">1957</div>
+                            <span class="country-badge">苏联</span>
+                        </div>
+                        <h3 class="event-title">第一颗人造卫星</h3>
+                        <div class="spacecraft-name">斯普特尼克1号 (Sputnik 1)</div>
+                        <div class="event-person">
+                            <span class="person-icon">科</span>
+                            科罗廖夫
+                        </div>
+                        <p class="event-description">人类历史上第一颗人造卫星,直径58厘米的金属球体,开启了太空时代的大门。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1961: Yuri Gagarin -->
+            <div class="timeline-item" data-year="1961">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <span class="milestone-badge">里程碑</span>
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="50" cy="55" rx="20" ry="30" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="30" r="12" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="30" r="6" fill="#d4a574" opacity="0.5"/>
+                            <rect x="45" y="55" width="10" height="25" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <line x1="30" y1="60" x2="20" y2="75" stroke="#d4a574" stroke-width="1.5"/>
+                            <line x1="70" y1="60" x2="80" y2="75" stroke="#d4a574" stroke-width="1.5"/>
+                            <ellipse cx="50" cy="85" rx="15" ry="4" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">1961</div>
+                            <span class="country-badge">苏联</span>
+                        </div>
+                        <h3 class="event-title">太空第一人</h3>
+                        <div class="spacecraft-name">东方一号 (Vostok 1)</div>
+                        <div class="event-person">
+                            <span class="person-icon">尤</span>
+                            尤里·加加林
+                        </div>
+                        <p class="event-description">人类首次太空飞行,环绕地球一周,108分钟,开创载人航天历史。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1962: John Glenn -->
+            <div class="timeline-item" data-year="1962">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="50" cy="55" rx="22" ry="32" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="28" r="14" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="28" r="8" fill="#d4a574" opacity="0.4"/>
+                            <path d="M30 55 L20 50 M30 60 L20 65" stroke="#d4a574" stroke-width="1.5"/>
+                            <path d="M70 55 L80 50 M70 60 L80 65" stroke="#d4a574" stroke-width="1.5"/>
+                            <rect x="42" y="55" width="16" height="30" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <ellipse cx="50" cy="88" rx="18" ry="5" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">1962</div>
+                            <span class="country-badge">美国</span>
+                        </div>
+                        <h3 class="event-title">美国首次轨道飞行</h3>
+                        <div class="spacecraft-name">友谊7号 (Friendship 7)</div>
+                        <div class="event-person">
+                            <span class="person-icon">约</span>
+                            约翰·格伦
+                        </div>
+                        <p class="event-description">美国首次轨道飞行,环绕地球3圈,验证美国具备载人航天能力。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1965: First Spacewalk -->
+            <div class="timeline-item" data-year="1965">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <span class="milestone-badge">里程碑</span>
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="50" cy="55" rx="20" ry="28" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="30" r="12" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="30" r="5" fill="#d4a574" opacity="0.5"/>
+                            <path d="M35 45 L25 35" stroke="#d4a574" stroke-width="1.5"/>
+                            <path d="M65 45 L75 35" stroke="#d4a574" stroke-width="1.5"/>
+                            <line x1="25" y1="70" x2="15" y2="85" stroke="#d4a574" stroke-width="2"/>
+                            <line x1="75" y1="70" x2="85" y2="85" stroke="#d4a574" stroke-width="2"/>
+                            <circle cx="15" cy="88" r="4" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <circle cx="85" cy="88" r="4" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">1965</div>
+                            <span class="country-badge">苏联</span>
+                        </div>
+                        <h3 class="event-title">第一次太空行走</h3>
+                        <div class="spacecraft-name">上升2号 (Voskhod 2)</div>
+                        <div class="event-person">
+                            <span class="person-icon">列</span>
+                            阿列克谢·列昂诺夫
+                        </div>
+                        <p class="event-description">人类首次太空行走,出舱12分钟,证明人类可在太空环境中活动。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1969: Apollo 11 -->
+            <div class="timeline-item" data-year="1969">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <span class="milestone-badge">里程碑</span>
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="50" cy="60" rx="15" ry="25" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="35" r="10" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="35" r="4" fill="#d4a574" opacity="0.5"/>
+                            <path d="M35 50 L25 45 L25 65 L35 60 Z" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <path d="M65 50 L75 45 L75 65 L65 60 Z" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <rect x="35" y="65" width="30" height="10" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <line x1="20" y1="90" x2="80" y2="90" stroke="#d4a574" stroke-width="1" stroke-dasharray="3,3"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">1969</div>
+                            <span class="country-badge">美国</span>
+                        </div>
+                        <h3 class="event-title">阿波罗11号登月</h3>
+                        <div class="spacecraft-name">阿波罗11号 (Apollo 11)</div>
+                        <div class="event-person">
+                            <span class="person-icon">阿</span>
+                            尼尔·阿姆斯特朗
+                        </div>
+                        <p class="event-description">"个人的一小步,人类的一大步",首个踏上月球的人类历史性时刻。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1971: Salyut 1 -->
+            <div class="timeline-item" data-year="1971">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="20" y="35" width="60" height="25" rx="5" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <ellipse cx="50" cy="35" rx="8" ry="5" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <ellipse cx="50" cy="60" rx="8" ry="5" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <rect x="35" y="40" width="30" height="15" stroke="#d4a574" stroke-width="1" fill="none"/>
+                            <line x1="20" y1="47" x2="10" y2="47" stroke="#d4a574" stroke-width="2"/>
+                            <line x1="80" y1="47" x2="90" y2="47" stroke="#d4a574" stroke-width="2"/>
+                            <rect x="8" y="42" width="6" height="10" stroke="#d4a574" stroke-width="1" fill="none"/>
+                            <rect x="86" y="42" width="6" height="10" stroke="#d4a574" stroke-width="1" fill="none"/>
+                            <circle cx="50" cy="85" r="3" fill="#d4a574"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">1971</div>
+                            <span class="country-badge">苏联</span>
+                        </div>
+                        <h3 class="event-title">第一个空间站</h3>
+                        <div class="spacecraft-name">礼炮1号 (Salyut 1)</div>
+                        <div class="event-person">
+                            <span class="person-icon">🚀</span>
+                            苏联航天团队
+                        </div>
+                        <p class="event-description">人类第一个空间站,开启长期太空居住时代,长20米直径4米。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1975: Apollo-Soyuz -->
+            <div class="timeline-item" data-year="1975">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="35" cy="55" rx="15" ry="25" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="35" cy="32" r="10" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <circle cx="65" cy="55" rx="15" ry="25" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="65" cy="32" r="10" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <line x1="50" y1="40" x2="50" y2="70" stroke="#d4a574" stroke-width="1" stroke-dasharray="2,2"/>
+                            <circle cx="50" cy="55" r="3" fill="#d4a574"/>
+                            <text x="25" y="85" font-size="6" fill="#d4a574">US</text>
+                            <text x="60" y="85" font-size="6" fill="#d4a574">USSR</text>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">1975</div>
+                            <span class="country-badge">美苏</span>
+                        </div>
+                        <h3 class="event-title">太空握手</h3>
+                        <div class="spacecraft-name">阿波罗-联盟号 (Apollo-Soyuz)</div>
+                        <div class="event-person">
+                            <span class="person-icon">🤝</span>
+                            列昂诺夫 / 斯塔福德
+                        </div>
+                        <p class="event-description">美苏太空首次合作,历史性太空握手,冷战太空竞赛转向合作。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1981: Space Shuttle -->
+            <div class="timeline-item" data-year="1981">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 20 L70 45 L70 70 L55 75 L55 55 L45 55 L45 75 L30 70 L30 45 Z" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <path d="M40 45 L20 50 L20 60 L40 55 Z" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <path d="M60 45 L80 50 L80 60 L60 55 Z" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <ellipse cx="50" cy="78" rx="20" ry="4" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <line x1="45" y1="20" x2="55" y2="10" stroke="#d4a574" stroke-width="1"/>
+                            <line x1="50" y1="18" x2="50" y2="8" stroke="#d4a574" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">1981</div>
+                            <span class="country-badge">美国</span>
+                        </div>
+                        <h3 class="event-title">航天飞机首飞</h3>
+                        <div class="spacecraft-name">哥伦比亚号 (Columbia)</div>
+                        <div class="event-person">
+                            <span class="person-icon">约</span>
+                            约翰·杨
+                        </div>
+                        <p class="event-description">美国航天飞机首次飞行,开创可重复使用航天器时代,30年135次任务。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Present Era -->
+    <section class="era-section present-section" id="present">
+        <div class="era-header fade-in-section">
+            <h2 class="era-title">现代篇章</h2>
+            <p class="era-period">2000 - 2024</p>
+        </div>
+
+        <div class="timeline">
+            <!-- 1998: ISS -->
+            <div class="timeline-item" data-year="1998">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <span class="milestone-badge">里程碑</span>
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="35" y="42" width="30" height="16" rx="3" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <ellipse cx="50" cy="50" rx="25" ry="8" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <line x1="15" y1="50" x2="35" y2="50" stroke="#d4a574" stroke-width="2"/>
+                            <line x1="65" y1="50" x2="85" y2="50" stroke="#d4a574" stroke-width="2"/>
+                            <rect x="10" y="44" width="10" height="12" rx="2" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <rect x="80" y="44" width="10" height="12" rx="2" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <line x1="20" y1="45" x2="20" y2="55" stroke="#d4a574" stroke-width="1"/>
+                            <line x1="80" y1="45" x2="80" y2="55" stroke="#d4a574" stroke-width="1"/>
+                            <circle cx="15" cy="30" r="3" stroke="#d4a574" stroke-width="1" fill="none"/>
+                            <circle cx="85" cy="30" r="3" stroke="#d4a574" stroke-width="1" fill="none"/>
+                            <circle cx="15" cy="70" r="3" stroke="#d4a574" stroke-width="1" fill="none"/>
+                            <circle cx="85" cy="70" r="3" stroke="#d4a574" stroke-width="1" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">1998</div>
+                            <span class="country-badge">16国</span>
+                        </div>
+                        <h3 class="event-title">国际空间站开建</h3>
+                        <div class="spacecraft-name">国际空间站 (ISS)</div>
+                        <div class="event-person">
+                            <span class="person-icon">🌍</span>
+                            多国航天机构
+                        </div>
+                        <p class="event-description">人类最大国际太空合作项目,16国参与,总重42万吨,生活空间388立方米。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2003: Shenzhou 5 -->
+            <div class="timeline-item" data-year="2003">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <span class="milestone-badge">里程碑</span>
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="50" cy="55" rx="20" ry="30" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="28" r="12" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="28" r="6" fill="#d4a574" opacity="0.4"/>
+                            <path d="M30 55 L18 50" stroke="#d4a574" stroke-width="1.5"/>
+                            <path d="M70 55 L82 50" stroke="#d4a574" stroke-width="1.5"/>
+                            <path d="M30 62 L18 68" stroke="#d4a574" stroke-width="1.5"/>
+                            <path d="M70 62 L82 68" stroke="#d4a574" stroke-width="1.5"/>
+                            <rect x="42" y="55" width="16" height="25" stroke="#d4a574" stroke-width="1" fill="none"/>
+                            <ellipse cx="50" cy="85" rx="18" ry="5" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <polygon points="50,20 53,26 47,26" fill="#d4a574" opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">2003</div>
+                            <span class="country-badge">中国</span>
+                        </div>
+                        <h3 class="event-title">中国首次载人航天</h3>
+                        <div class="spacecraft-name">神舟五号 (Shenzhou 5)</div>
+                        <div class="event-person">
+                            <span class="person-icon">杨</span>
+                            杨利伟
+                        </div>
+                        <p class="event-description">中国首次载人航天,21小时23分飞行14圈,成为第三个独立掌握载人航天国家。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2011: Shuttle End -->
+            <div class="timeline-item" data-year="2011">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 15 L70 40 L70 65 L55 70 L55 50 L45 50 L45 70 L30 65 L30 40 Z" stroke="#d4a574" stroke-width="2" fill="none" opacity="0.6"/>
+                            <text x="35" y="90" font-size="8" fill="#d4a574">2011</text>
+                            <line x1="20" y1="30" x2="30" y2="35" stroke="#d4a574" stroke-width="1" stroke-dasharray="2,2"/>
+                            <line x1="80" y1="30" x2="70" y2="35" stroke="#d4a574" stroke-width="1" stroke-dasharray="2,2"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">2011</div>
+                            <span class="country-badge">美国</span>
+                        </div>
+                        <h3 class="event-title">航天飞机时代终结</h3>
+                        <div class="spacecraft-name">亚特兰蒂斯号 (Atlantis)</div>
+                        <div class="event-person">
+                            <span class="person-icon">N</span>
+                            NASA
+                        </div>
+                        <p class="event-description">30年航天飞机时代落幕,135次飞行任务,运送355人次宇航员。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2012: Curiosity -->
+            <div class="timeline-item" data-year="2012">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <span class="milestone-badge">里程碑</span>
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="25" y="40" width="50" height="25" rx="5" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="35" cy="55" r="8" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="65" cy="55" r="8" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <rect x="30" y="30" width="15" height="15" rx="2" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <rect x="55" y="30" width="15" height="15" rx="2" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <circle cx="37" cy="37" r="4" fill="#d4a574" opacity="0.5"/>
+                            <circle cx="62" cy="37" r="4" fill="#d4a574" opacity="0.5"/>
+                            <line x1="30" y1="70" x2="20" y2="85" stroke="#d4a574" stroke-width="2"/>
+                            <line x1="70" y1="70" x2="80" y2="85" stroke="#d4a574" stroke-width="2"/>
+                            <rect x="15" y="82" width="12" height="6" rx="1" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <rect x="73" y="82" width="12" height="6" rx="1" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">2012</div>
+                            <span class="country-badge">美国</span>
+                        </div>
+                        <h3 class="event-title">好奇号登陆火星</h3>
+                        <div class="spacecraft-name">好奇号 (Curiosity)</div>
+                        <div class="event-person">
+                            <span class="person-icon">🔬</span>
+                            NASA团队
+                        </div>
+                        <p class="event-description">最大最先进的火星车,探索火星气候地质,寻找生命迹象,核动力驱动。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2015: Falcon 9 -->
+            <div class="timeline-item" data-year="2015">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <span class="milestone-badge">里程碑</span>
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="42" y="25" width="16" height="40" rx="2" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <path d="M35 70 L30 90 L42 85 L50 90 L58 85 L70 90 L65 70 Z" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <ellipse cx="50" cy="75" rx="15" ry="5" stroke="#d4a574" stroke-width="1" fill="none"/>
+                            <rect x="44" y="55" width="12" height="15" stroke="#d4a574" stroke-width="1" fill="none"/>
+                            <line x1="30" y1="80" x2="25" y2="85" stroke="#d4a574" stroke-width="1.5"/>
+                            <line x1="70" y1="80" x2="75" y2="85" stroke="#d4a574" stroke-width="1.5"/>
+                            <circle cx="25" cy="87" r="3" stroke="#d4a574" stroke-width="1" fill="none"/>
+                            <circle cx="75" cy="87" r="3" stroke="#d4a574" stroke-width="1" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">2015</div>
+                            <span class="country-badge">美国</span>
+                        </div>
+                        <h3 class="event-title">猎鹰9号首次回收</h3>
+                        <div class="spacecraft-name">猎鹰9号 (Falcon 9)</div>
+                        <div class="event-person">
+                            <span class="person-icon">马</span>
+                            埃隆·马斯克
+                        </div>
+                        <p class="event-description">人类首次轨道火箭垂直回收,开创可复用火箭时代,可降低70%发射成本。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2020: Crew Dragon -->
+            <div class="timeline-item" data-year="2020">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <span class="milestone-badge">里程碑</span>
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="50" cy="55" rx="22" ry="28" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="30" r="14" stroke="#d4a574" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="30" r="8" fill="#d4a574" opacity="0.3"/>
+                            <path d="M28 50 L15 45" stroke="#d4a574" stroke-width="1.5"/>
+                            <path d="M72 50 L85 45" stroke="#d4a574" stroke-width="1.5"/>
+                            <path d="M28 62 L15 70" stroke="#d4a574" stroke-width="1.5"/>
+                            <path d="M72 62 L85 70" stroke="#d4a574" stroke-width="1.5"/>
+                            <rect x="40" y="55" width="20" height="20" rx="3" stroke="#d4a574" stroke-width="1" fill="none"/>
+                            <ellipse cx="50" cy="85" rx="20" ry="5" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">2020</div>
+                            <span class="country-badge">美国</span>
+                        </div>
+                        <h3 class="event-title">商业载人航天时代</h3>
+                        <div class="spacecraft-name">龙飞船 (Crew Dragon)</div>
+                        <div class="event-person">
+                            <span class="person-icon">🚀</span>
+                            SpaceX / NASA
+                        </div>
+                        <p class="event-description">商业公司首次载人轨道飞行,美国本土发射重启,开启商业航天新纪元。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2021: James Webb -->
+            <div class="timeline-item" data-year="2021">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <span class="milestone-badge">里程碑</span>
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="50,20 55,35 70,35 58,45 63,60 50,50 37,60 42,45 30,35 45,35" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <circle cx="50" cy="75" r="15" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+                            <ellipse cx="50" cy="75" rx="15" ry="5" stroke="#d4a574" stroke-width="1" fill="none"/>
+                            <line x1="35" y1="75" x2="20" y2="75" stroke="#d4a574" stroke-width="1.5"/>
+                            <line x1="65" y1="75" x2="80" y2="75" stroke="#d4a574" stroke-width="1.5"/>
+                            <rect x="17" y="70" width="6" height="10" stroke="#d4a574" stroke-width="1" fill="none"/>
+                            <rect x="77" y="70" width="6" height="10" stroke="#d4a574" stroke-width="1" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">2021</div>
+                            <span class="country-badge">美/欧/加</span>
+                        </div>
+                        <h3 class="event-title">韦伯望远镜发射</h3>
+                        <div class="spacecraft-name">詹姆斯·韦伯 (JWST)</div>
+                        <div class="event-person">
+                            <span class="person-icon">🔭</span>
+                            NASA / ESA / CSA
+                        </div>
+                        <p class="event-description">最大最强太空望远镜,主镜6.5米,可观测宇宙最早期星系,探索地外生命。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Era -->
+    <section class="era-section future-section" id="future">
+        <div class="era-header fade-in-section">
+            <h2 class="era-title">未来篇章</h2>
+            <p class="era-period">2025 - 未来</p>
+        </div>
+
+        <div class="timeline">
+            <!-- 2025: Artemis III -->
+            <div class="timeline-item future" data-year="2025">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <span class="milestone-badge">计划中</span>
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="50" cy="55" rx="20" ry="28" stroke="#1a3a5c" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="30" r="12" stroke="#1a3a5c" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="30" r="5" fill="#1a3a5c" opacity="0.4"/>
+                            <path d="M30 50 L18 45" stroke="#1a3a5c" stroke-width="1.5"/>
+                            <path d="M70 50 L82 45" stroke="#1a3a5c" stroke-width="1.5"/>
+                            <path d="M30 62 L18 70" stroke="#1a3a5c" stroke-width="1.5"/>
+                            <path d="M70 62 L82 70" stroke="#1a3a5c" stroke-width="1.5"/>
+                            <rect x="42" y="55" width="16" height="22" stroke="#1a3a5c" stroke-width="1" fill="none"/>
+                            <ellipse cx="50" cy="83" rx="18" ry="5" stroke="#1a3a5c" stroke-width="1.5" fill="none"/>
+                            <polygon points="50,15 53,22 47,22" fill="#1a3a5c" opacity="0.6"/>
+                            <circle cx="15" cy="50" r="3" fill="#1a3a5c"/>
+                            <circle cx="85" cy="50" r="3" fill="#1a3a5c"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">2025</div>
+                            <span class="country-badge">美国</span>
+                        </div>
+                        <h3 class="event-title">阿尔忒弥斯III登月</h3>
+                        <div class="spacecraft-name">星舰 / SLS (Artemis III)</div>
+                        <div class="event-person">
+                            <span class="person-icon">🌙</span>
+                            NASA / SpaceX
+                        </div>
+                        <p class="event-description">时隔50多年重返月球,首位女性登月,建立可持续月球存在。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2030: Mars -->
+            <div class="timeline-item future" data-year="2030">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <span class="milestone-badge">计划中</span>
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="50" cy="55" rx="25" ry="35" stroke="#1a3a5c" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="25" r="15" stroke="#1a3a5c" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="25" r="8" fill="#1a3a5c" opacity="0.3"/>
+                            <path d="M25 55 L10 50" stroke="#1a3a5c" stroke-width="2"/>
+                            <path d="M75 55 L90 50" stroke="#1a3a5c" stroke-width="2"/>
+                            <path d="M25 65 L10 75" stroke="#1a3a5c" stroke-width="2"/>
+                            <path d="M75 65 L90 75" stroke="#1a3a5c" stroke-width="2"/>
+                            <rect x="40" y="55" width="20" height="25" rx="3" stroke="#1a3a5c" stroke-width="1.5" fill="none"/>
+                            <ellipse cx="50" cy="85" rx="22" ry="6" stroke="#1a3a5c" stroke-width="1.5" fill="none"/>
+                            <circle cx="50" cy="95" r="8" stroke="#1a3a5c" stroke-width="1" fill="none" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">~2030</div>
+                            <span class="country-badge">美国/私企</span>
+                        </div>
+                        <h3 class="event-title">火星载人任务</h3>
+                        <div class="spacecraft-name">星舰 (Starship)</div>
+                        <div class="event-person">
+                            <span class="person-icon">火</span>
+                            SpaceX / NASA
+                        </div>
+                        <p class="event-description">人类首次踏上火星表面,6-9个月太空飞行,成为多行星物种的历史性一步。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2035: Moon Base -->
+            <div class="timeline-item future" data-year="2035">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <span class="milestone-badge">远景</span>
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="70" cy="30" r="20" stroke="#1a3a5c" stroke-width="1.5" fill="none"/>
+                            <circle cx="70" cy="30" r="15" stroke="#1a3a5c" stroke-width="1" fill="none" opacity="0.5"/>
+                            <rect x="20" y="40" width="40" height="30" rx="5" stroke="#1a3a5c" stroke-width="2" fill="none"/>
+                            <rect x="25" y="45" width="12" height="10" stroke="#1a3a5c" stroke-width="1" fill="none"/>
+                            <rect x="43" y="45" width="12" height="10" stroke="#1a3a5c" stroke-width="1" fill="none"/>
+                            <line x1="30" y1="60" x2="30" y2="75" stroke="#1a3a5c" stroke-width="1.5"/>
+                            <line x1="50" y1="60" x2="50" y2="75" stroke="#1a3a5c" stroke-width="1.5"/>
+                            <line x1="20" y1="55" x2="10" y2="55" stroke="#1a3a5c" stroke-width="1.5"/>
+                            <line x1="60" y1="55" x2="70" y2="55" stroke="#1a3a5c" stroke-width="1.5"/>
+                            <rect x="5" y="50" width="8" height="10" stroke="#1a3a5c" stroke-width="1" fill="none"/>
+                            <rect x="67" y="50" width="8" height="10" stroke="#1a3a5c" stroke-width="1" fill="none"/>
+                            <circle cx="35" cy="85" r="5" stroke="#1a3a5c" stroke-width="1" fill="none"/>
+                            <circle cx="50" cy="88" r="3" stroke="#1a3a5c" stroke-width="1" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">~2035</div>
+                            <span class="country-badge">国际</span>
+                        </div>
+                        <h3 class="event-title">月球基地建设</h3>
+                        <div class="spacecraft-name">月球门户 (Lunar Gateway)</div>
+                        <div class="event-person">
+                            <span class="person-icon">🏠</span>
+                            国际合作
+                        </div>
+                        <p class="event-description">建立永久性月球基地,利用水冰产生氧气燃料,作为深空探索中转站。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2040: Europa -->
+            <div class="timeline-item future" data-year="2040">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <span class="milestone-badge">远景</span>
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="30" stroke="#1a3a5c" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="50" r="22" stroke="#1a3a5c" stroke-width="1" fill="none" opacity="0.6"/>
+                            <ellipse cx="50" cy="50" rx="30" ry="10" stroke="#1a3a5c" stroke-width="1" fill="none"/>
+                            <ellipse cx="50" cy="50" rx="30" ry="18" stroke="#1a3a5c" stroke-width="1" fill="none" opacity="0.3"/>
+                            <circle cx="35" cy="40" r="4" stroke="#1a3a5c" stroke-width="1" fill="none"/>
+                            <circle cx="65" cy="55" r="3" stroke="#1a3a5c" stroke-width="1" fill="none"/>
+                            <circle cx="40" cy="65" r="2" stroke="#1a3a5c" stroke-width="1" fill="none"/>
+                            <line x1="50" y1="20" x2="50" y2="10" stroke="#1a3a5c" stroke-width="1.5"/>
+                            <line x1="50" y1="80" x2="50" y2="90" stroke="#1a3a5c" stroke-width="1.5"/>
+                            <polygon points="50,5 53,12 47,12" fill="#1a3a5c" opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">~2040</div>
+                            <span class="country-badge">美国/欧洲</span>
+                        </div>
+                        <h3 class="event-title">木卫二探索</h3>
+                        <div class="spacecraft-name">欧罗巴快船 (Europa Clipper)</div>
+                        <div class="event-person">
+                            <span class="person-icon">🪐</span>
+                            NASA / ESA
+                        </div>
+                        <p class="event-description">探索木星冰冷卫星,冰下海洋深100公里,寻找地外生命迹象。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2050: Interstellar -->
+            <div class="timeline-item future" data-year="2050">
+                <div class="timeline-node"></div>
+                <div class="event-card">
+                    <span class="milestone-badge">远景</span>
+                    <div class="spacecraft-image">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="50" r="3" fill="#1a3a5c"/>
+                            <circle cx="30" cy="45" r="2" fill="#1a3a5c" opacity="0.7"/>
+                            <circle cx="25" cy="60" r="1.5" fill="#1a3a5c" opacity="0.5"/>
+                            <polygon points="50,50 60,45 70,50 60,55" stroke="#1a3a5c" stroke-width="1.5" fill="none"/>
+                            <line x1="60" y1="50" x2="80" y2="50" stroke="#1a3a5c" stroke-width="1" stroke-dasharray="2,2"/>
+                            <circle cx="80" cy="50" r="8" stroke="#1a3a5c" stroke-width="1.5" fill="none"/>
+                            <circle cx="80" cy="50" r="4" fill="#1a3a5c" opacity="0.3"/>
+                            <text x="75" y="65" font-size="6" fill="#1a3a5c">Proxima</text>
+                        </svg>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-header">
+                            <div class="event-year">2050+</div>
+                            <span class="country-badge">人类</span>
+                        </div>
+                        <h3 class="event-title">星际探索时代</h3>
+                        <div class="spacecraft-name">突破星尘 (Breakthrough Starshot)</div>
+                        <div class="event-person">
+                            <span class="person-icon">⭐</span>
+                            人类文明
+                        </div>
+                        <p class="event-description">激光推进纳米探测器前往比邻星,4.24光年距离,真正的星际探索时代。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-quote">"THE UNIVERSE IS NOT ONLY STRANGER THAN WE IMAGINE, IT IS STRANGER THAN WE CAN IMAGINE."</p>
+        <p class="footer-text">太空探索 · 永无止境</p>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-image" id="modal-image">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="25" stroke="#d4a574" stroke-width="2" fill="none"/>
+                </svg>
+            </div>
+            <div class="modal-header">
+                <div class="modal-year-row">
+                    <div class="modal-year" id="modal-year">1957</div>
+                    <span class="modal-country" id="modal-country">苏联</span>
+                </div>
+                <h2 class="modal-title" id="modal-title">事件标题</h2>
+                <div class="modal-spacecraft" id="modal-spacecraft">航天器名称</div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-person" id="modal-person">
+                    <div class="modal-person-avatar" id="modal-avatar">名</div>
+                    <div class="modal-person-info">
+                        <h4 id="modal-person-name">人物名称</h4>
+                        <p id="modal-person-title">职位/身份</p>
+                    </div>
+                </div>
+                <p class="modal-description" id="modal-description">详细描述...</p>
+                <div class="modal-stats" id="modal-stats"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Event Data with complete information
+        const eventData = {
+            '1957': {
+                title: '第一颗人造卫星发射',
+                year: '1957',
+                country: '苏联',
+                spacecraft: '斯普特尼克1号 (Sputnik 1)',
+                person: '谢尔盖·科罗廖夫',
+                personTitle: '苏联火箭设计师',
+                avatar: '科',
+                description: '1957年10月4日,苏联成功发射人类历史上第一颗人造卫星——斯普特尼克1号。这颗直径58厘米、重83.6公斤的金属球体,在轨运行三个月后坠入大气层烧毁。斯普特尼克1号的发射标志着人类正式进入太空时代,引发了美国在科技和教育领域的"斯普特尼克危机",推动了美国太空计划的加速发展。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="25" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="50" cy="50" r="18" stroke="#d4a574" stroke-width="1.5" fill="none"/><circle cx="50" cy="50" r="10" fill="#d4a574" opacity="0.6"/><line x1="25" y1="50" x2="10" y2="50" stroke="#d4a574" stroke-width="2"/><line x1="75" y1="50" x2="90" y2="50" stroke="#d4a574" stroke-width="2"/><line x1="50" y1="25" x2="50" y2="10" stroke="#d4a574" stroke-width="2"/><line x1="50" y1="75" x2="50" y2="90" stroke="#d4a574" stroke-width="2"/></svg>`,
+                stats: [
+                    { label: '重量', value: kg' },
+                    '83.6 { label: '轨道高度', value: '215-939 km' },
+                    { label: '运行周期', value: '96 分钟' }
+                ]
+            },
+            '1961': {
+                title: '太空第一人',
+                year: '1961',
+                country: '苏联',
+                spacecraft: '东方一号 (Vostok 1)',
+                person: '尤里·加加林',
+                personTitle: '苏联宇航员',
+                avatar: '尤',
+                description: '1961年4月12日,苏联宇航员尤里·加加林乘坐东方一号宇宙飞船,从拜科努尔航天发射场起飞,完成了人类历史上首次太空飞行。飞行持续108分钟,飞船最高飞行高度达到327公里。加加林因此成为第一个进入太空的人类,也是第一个从太空俯瞰地球的人类。他的成功极大地提升了苏联的国际声誉。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="55" rx="20" ry="30" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="50" cy="30" r="12" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="50" cy="30" r="6" fill="#d4a574" opacity="0.5"/><rect x="45" y="55" width="10" height="25" stroke="#d4a574" stroke-width="1.5" fill="none"/><line x1="30" y1="60" x2="20" y2="75" stroke="#d4a574" stroke-width="1.5"/><line x1="70" y1="60" x2="80" y2="75" stroke="#d4a574" stroke-width="1.5"/><ellipse cx="50" cy="85" rx="15" ry="4" stroke="#d4a574" stroke-width="1.5" fill="none"/></svg>`,
+                stats: [
+                    { label: '飞行时长', value: '108 分钟' },
+                    { label: '飞行高度', value: '327 km' },
+                    { label: '速度', value: '27,000 km/h' }
+                ]
+            },
+            '1962': {
+                title: '美国首次轨道飞行',
+                year: '1962',
+                country: '美国',
+                spacecraft: '友谊7号 (Friendship 7)',
+                person: '约翰·格伦',
+                personTitle: '美国宇航员',
+                avatar: '约',
+                description: '1962年2月20日,美国宇航员约翰·格伦乘坐"友谊7号"飞船,完成了美国首次轨道飞行。这次任务标志着美国在与苏联的太空竞赛中取得了重要进展。格伦环绕地球飞行了3圈,总计耗时4小时55分钟。这次飞行验证了美国具备进行轨道航天的能力。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="55" rx="22" ry="32" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="50" cy="28" r="14" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="50" cy="28" r="8" fill="#d4a574" opacity="0.4"/><path d="M30 55 L20 50 M30 60 L20 65" stroke="#d4a574" stroke-width="1.5"/><path d="M70 55 L80 50 M70 60 L80 65" stroke="#d4a574" stroke-width="1.5"/><rect x="42" y="55" width="16" height="30" stroke="#d4a574" stroke-width="1.5" fill="none"/><ellipse cx="50" cy="88" rx="18" ry="5" stroke="#d4a574" stroke-width="1.5" fill="none"/></svg>`,
+                stats: [
+                    { label: '飞行时长', value: '4h 55m' },
+                    { label: '环绕圈数', value: '3 圈' },
+                    { label: '高度', value: '260 km' }
+                ]
+            },
+            '1965': {
+                title: '第一次太空行走',
+                year: '1965',
+                country: '苏联',
+                spacecraft: '上升2号 (Voskhod 2)',
+                person: '阿列克谢·列昂诺夫',
+                personTitle: '苏联宇航员',
+                avatar: '列',
+                description: '1965年3月18日,苏联宇航员阿列克谢·列昂诺夫从上升2号飞船出舱,在太空中停留了12分钟,成为第一个进行太空行走的人类。这次历史性的出舱活动证明了人类在太空环境中活动的能力,为后来的舱外活动和太空漫步奠定了基础。列昂诺夫在太空中漂浮时说的第一句话是:"地球是圆的!"',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="55" rx="20" ry="28" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="50" cy="30" r="12" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="50" cy="30" r="5" fill="#d4a574" opacity="0.5"/><path d="M35 45 L25 35" stroke="#d4a574" stroke-width="1.5"/><path d="M65 45 L75 35" stroke="#d4a574" stroke-width="1.5"/><line x1="25" y1="70" x2="15" y2="85" stroke="#d4a574" stroke-width="2"/><line x1="75" y1="70" x2="85" y2="85" stroke="#d4a574" stroke-width="2"/><circle cx="15" cy="88" r="4" stroke="#d4a574" stroke-width="1.5" fill="none"/><circle cx="85" cy="88" r="4" stroke="#d4a574" stroke-width="1.5" fill="none"/></svg>`,
+                stats: [
+                    { label: '出舱时长', value: '12 分钟' },
+                    { label: '距离飞船', value: '5.4 米' },
+                    { label: '任务名称', value: '上升2号' }
+                ]
+            },
+            '1969': {
+                title: '阿波罗11号登月',
+                year: '1969',
+                country: '美国',
+                spacecraft: '阿波罗11号 (Apollo 11)',
+                person: '尼尔·阿姆斯特朗',
+                personTitle: '美国宇航员',
+                avatar: '尼',
+                description: '1969年7月20日,美国宇航员尼尔·阿姆斯特朗和巴兹·奥尔德林乘坐阿波罗11号飞船成功登陆月球,阿姆斯特朗成为第一个踏上月球表面的人类。他所说的"这是个人的一小步,人类的一大步"成为历史上最著名的名言之一。这次登月标志着人类太空探索的重大突破。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="60" rx="15" ry="25" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="50" cy="35" r="10" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="50" cy="35" r="4" fill="#d4a574" opacity="0.5"/><path d="M35 50 L25 45 L25 65 L35 60 Z" stroke="#d4a574" stroke-width="1.5" fill="none"/><path d="M65 50 L75 45 L75 65 L65 60 Z" stroke="#d4a574" stroke-width="1.5" fill="none"/><rect x="35" y="65" width="30" height="10" stroke="#d4a574" stroke-width="1.5" fill="none"/><line x1="20" y1="90" x2="80" y2="90" stroke="#d4a574" stroke-width="1" stroke-dasharray="3,3"/></svg>`,
+                stats: [
+                    { label: '登月时间', value: '1969.7.20' },
+                    { label: '月面停留', value: '21h 36m' },
+                    { label: '带回月岩', value: '21.6 kg' }
+                ]
+            },
+            '1971': {
+                title: '礼炮1号空间站',
+                year: '1971',
+                country: '苏联',
+                spacecraft: '礼炮1号 (Salyut 1)',
+                person: '苏联航天团队',
+                personTitle: '苏联',
+                avatar: '🚀',
+                description: '1971年4月19日,苏联发射了人类历史上第一个空间站——礼炮1号。这是首个专门设计用于长期太空居住的空间站,长度为20米,直径4米,内部空间约100立方米。礼炮1号的发射开启了人类在太空进行长期科学实验和居住的新时代,奠定了现代空间站技术的基础。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="35" width="60" height="25" rx="5" stroke="#d4a574" stroke-width="2" fill="none"/><ellipse cx="50" cy="35" rx="8" ry="5" stroke="#d4a574" stroke-width="1.5" fill="none"/><ellipse cx="50" cy="60" rx="8" ry="5" stroke="#d4a574" stroke-width="1.5" fill="none"/><rect x="35" y="40" width="30" height="15" stroke="#d4a574" stroke-width="1" fill="none"/><line x1="20" y1="47" x2="10" y2="47" stroke="#d4a574" stroke-width="2"/><line x1="80" y1="47" x2="90" y2="47" stroke="#d4a574" stroke-width="2"/><rect x="8" y="42" width="6" height="10" stroke="#d4a574" stroke-width="1" fill="none"/><rect x="86" y="42" width="6" height="10" stroke="#d4a574" stroke-width="1" fill="none"/><circle cx="50" cy="85" r="3" fill="#d4a574"/></svg>`,
+                stats: [
+                    { label: '发射时间', value: '1971.4.19' },
+                    { label: '在轨时间', value: '175 天' },
+                    { label: '长度', value: '20 米' }
+                ]
+            },
+            '1975': {
+                title: '阿波罗-联盟测试计划',
+                year: '1975',
+                country: '美国/苏联',
+                spacecraft: '阿波罗-联盟号 (Apollo-Soyuz)',
+                person: '列昂诺夫 / 斯塔福德',
+                personTitle: '美苏宇航员',
+                avatar: '🤝',
+                description: '1975年7月15日,美国阿波罗飞船和苏联联盟号飞船在太空对接,两国宇航员在太空进行了历史性的握手。这次任务标志着冷战时期美苏太空竞赛的结束,开启了国际太空合作的新时代。这次"太空握手"为后来的国际空间站项目奠定了基础。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="35" cy="55" rx="15" ry="25" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="35" cy="32" r="10" stroke="#d4a574" stroke-width="1.5" fill="none"/><ellipse cx="65" cy="55" rx="15" ry="25" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="65" cy="32" r="10" stroke="#d4a574" stroke-width="1.5" fill="none"/><line x1="50" y1="40" x2="50" y2="70" stroke="#d4a574" stroke-width="1" stroke-dasharray="2,2"/><circle cx="50" cy="55" r="3" fill="#d4a574"/><text x="25" y="85" font-size="6" fill="#d4a574">US</text><text x="60" y="85" font-size="6" fill="#d4a574">USSR</text></svg>`,
+                stats: [
+                    { label: '对接时间', value: '1975.7.17' },
+                    { label: '对接高度', value: '225 km' },
+                    { label: '合作国家', value: '2 个' }
+                ]
+            },
+            '1981': {
+                title: '哥伦比亚号首飞',
+                year: '1981',
+                country: '美国',
+                spacecraft: '哥伦比亚号 (Columbia)',
+                person: '约翰·杨',
+                personTitle: '美国宇航员',
+                avatar: '约',
+                description: '1981年4月12日,美国航天飞机哥伦比亚号从肯尼迪航天中心发射升空,完成了航天飞机时代的首次飞行。这次任务验证了航天飞机作为可重复使用航天器的可行性。航天飞机项目持续了30年,进行了135次飞行,极大地推动了太空科学和应用的发展。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 20 L70 45 L70 70 L55 75 L55 55 L45 55 L45 75 L30 70 L30 45 Z" stroke="#d4a574" stroke-width="2" fill="none"/><path d="M40 45 L20 50 L20 60 L40 55 Z" stroke="#d4a574" stroke-width="1.5" fill="none"/><path d="M60 45 L80 50 L80 60 L60 55 Z" stroke="#d4a574" stroke-width="1.5" fill="none"/><ellipse cx="50" cy="78" rx="20" ry="4" stroke="#d4a574" stroke-width="1.5" fill="none"/></svg>`,
+                stats: [
+                    { label: '飞行时长', value: '54.5 小时' },
+                    { label: '环绕圈数', value: '36 圈' },
+                    { label: '有效载荷', value: '27,500 kg' }
+                ]
+            },
+            '1998': {
+                title: '国际空间站开建',
+                year: '1998',
+                country: '16国合作',
+                spacecraft: '国际空间站 (ISS)',
+                person: '多国航天机构',
+                personTitle: '国际合作',
+                avatar: '🌍',
+                description: '1998年11月20日,国际空间站(ISS)的第一个组件——俄罗斯质子号火箭发射的曙光号功能货舱进入轨道。随后,Zarya(星辰)号模块于1998年12月4日发射。ISS是人类历史上最大规模的国际科技合作项目,涉及美国、俄罗斯、欧洲、日本、加拿大等16个国家和机构。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="35" y="42" width="30" height="16" rx="3" stroke="#d4a574" stroke-width="2" fill="none"/><ellipse cx="50" cy="50" rx="25" ry="8" stroke="#d4a574" stroke-width="1.5" fill="none"/><line x1="15" y1="50" x2="35" y2="50" stroke="#d4a574" stroke-width="2"/><line x1="65" y1="50" x2="85" y2="50" stroke="#d4a574" stroke-width="2"/><rect x="10" y="44" width="10" height="12" rx="2" stroke="#d4a574" stroke-width="1.5" fill="none"/><rect x="80" y="44" width="10" height="12" rx="2" stroke="#d4a574" stroke-width="1.5" fill="none"/></svg>`,
+                stats: [
+                    { label: '参与国家', value: '16 个' },
+                    { label: '总重量', value: '420,000 kg' },
+                    { label: '生活空间', value: '388 m³' }
+                ]
+            },
+            '2003': {
+                title: '神舟五号载人航天',
+                year: '2003',
+                country: '中国',
+                spacecraft: '神舟五号 (Shenzhou 5)',
+                person: '杨利伟',
+                personTitle: '中国航天员',
+                avatar: '杨',
+                description: '2003年10月15日,航天员杨利伟乘坐神舟五号飞船从酒泉卫星发射中心发射升空,这是中国第一次载人航天飞行,也是神舟飞船系列的首次载人任务。杨利伟在轨飞行21小时23分,环绕地球14圈后安全返回。杨利伟因此成为中国第一位、也是世界第431位进入太空的宇航员。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="55" rx="20" ry="30" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="50" cy="28" r="12" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="50" cy="28" r="6" fill="#d4a574" opacity="0.4"/><path d="M30 55 L18 50" stroke="#d4a574" stroke-width="1.5"/><path d="M70 55 L82 50" stroke="#d4a574" stroke-width="1.5"/><path d="M30 62 L18 68" stroke="#d4a574" stroke-width="1.5"/><path d="M70 62 L82 68" stroke="#d4a574" stroke-width="1.5"/><rect x="42" y="55" width="16" height="25" stroke="#d4a574" stroke-width="1" fill="none"/><ellipse cx="50" cy="85" rx="18" ry="5" stroke="#d4a574" stroke-width="1.5" fill="none"/><polygon points="50,20 53,26 47,26" fill="#d4a574" opacity="0.6"/></svg>`,
+                stats: [
+                    { label: '飞行时长', value: '21h 23m' },
+                    { label: '环绕圈数', value: '14 圈' },
+                    { label: '返回地点', value: '内蒙古' }
+                ]
+            },
+            '2011': {
+                title: '航天飞机时代终结',
+                year: '2011',
+                country: '美国',
+                spacecraft: '亚特兰蒂斯号 (Atlantis)',
+                person: 'NASA',
+                personTitle: '美国宇航局',
+                avatar: 'N',
+                description: '2011年7月21日,美国亚特兰蒂斯号航天飞机在肯尼迪航天中心安全着陆,标志着美国航天飞机时代正式结束。从1981年到2011年,美国航天飞机共执行了135次飞行任务,运送了300多名宇航员,为国际空间站建设、哈勃望远镜维修和众多科学实验做出了不可磨灭的贡献。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 15 L70 40 L70 65 L55 70 L55 50 L45 50 L45 70 L30 65 L30 40 Z" stroke="#d4a574" stroke-width="2" fill="none" opacity="0.6"/><text x="35" y="90" font-size="8" fill="#d4a574">2011</text><line x1="20" y1="30" x2="30" y2="35" stroke="#d4a574" stroke-width="1" stroke-dasharray="2,2"/><line x1="80" y1="30" x2="70" y2="35" stroke="#d4a574" stroke-width="1" stroke-dasharray="2,2"/></svg>`,
+                stats: [
+                    { label: '总飞行次数', value: '135 次' },
+                    { label: '总宇航员数', value: '355 人次' },
+                    { label: '运行年限', value: '30 年' }
+                ]
+            },
+            '2012': {
+                title: '好奇号登陆火星',
+                year: '2012',
+                country: '美国',
+                spacecraft: '好奇号 (Curiosity)',
+                person: 'NASA团队',
+                personTitle: '美国宇航局',
+                avatar: '🔬',
+                description: '2012年8月6日,NASA的好奇号火星车成功登陆火星,这是有史以来最大、最先进的火星车。好奇号的主要任务是探索火星的气候和地质,寻找火星过去或现在存在生命的证据。好奇号携带了10台科学仪器,配备核动力电源,设计使用寿命为两年,但至今仍在正常工作。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="40" width="50" height="25" rx="5" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="35" cy="55" r="8" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="65" cy="55" r="8" stroke="#d4a574" stroke-width="2" fill="none"/><rect x="30" y="30" width="15" height="15" rx="2" stroke="#d4a574" stroke-width="1.5" fill="none"/><rect x="55" y="30" width="15" height="15" rx="2" stroke="#d4a574" stroke-width="1.5" fill="none"/><circle cx="37" cy="37" r="4" fill="#d4a574" opacity="0.5"/><circle cx="62" cy="37" r="4" fill="#d4a574" opacity="0.5"/><line x1="30" y1="70" x2="20" y2="85" stroke="#d4a574" stroke-width="2"/><line x1="70" y1="70" x2="80" y2="85" stroke="#d4a574" stroke-width="2"/><rect x="15" y="82" width="12" height="6" rx="1" stroke="#d4a574" stroke-width="1.5" fill="none"/><rect x="73" y="82" width="12" height="6" rx="1" stroke="#d4a574" stroke-width="1.5" fill="none"/></svg>`,
+                stats: [
+                    { label: '着陆方式', value: '天空起重机' },
+                    { label: '重量', value: '899 kg' },
+                    { label: '行驶距离', value: '30+ km' }
+                ]
+            },
+            '2015': {
+                title: '猎鹰9号首次回收',
+                year: '2015',
+                country: '美国',
+                spacecraft: '猎鹰9号 (Falcon 9)',
+                person: '埃隆·马斯克',
+                personTitle: 'SpaceX CEO',
+                avatar: '马',
+                description: '2015年12月21日,SpaceX的猎鹰9号火箭在完成发射任务后,其第一级火箭成功降落在卡纳维拉尔角空军基地的着陆区,这是人类历史上首次成功实现轨道级运载火箭的垂直回收。这次成功标志着可重复使用火箭技术取得了突破性进展,将大幅降低太空发射成本。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="42" y="25" width="16" height="40" rx="2" stroke="#d4a574" stroke-width="2" fill="none"/><path d="M35 70 L30 90 L42 85 L50 90 L58 85 L70 90 L65 70 Z" stroke="#d4a574" stroke-width="2" fill="none"/><ellipse cx="50" cy="75" rx="15" ry="5" stroke="#d4a574" stroke-width="1" fill="none"/><rect x="44" y="55" width="12" height="15" stroke="#d4a574" stroke-width="1" fill="none"/><line x1="30" y1="80" x2="25" y2="85" stroke="#d4a574" stroke-width="1.5"/><line x1="70" y1="80" x2="75" y2="85" stroke="#d4a574" stroke-width="1.5"/><circle cx="25" cy="87" r="3" stroke="#d4a574" stroke-width="1" fill="none"/><circle cx="75" cy="87" r="3" stroke="#d4a574" stroke-width="1" fill="none"/></svg>`,
+                stats: [
+                    { label: '回收方式', value: '垂直降落' },
+                    { label: '高度', value: '70 米' },
+                    { label: '节约成本', value: '70%+' }
+                ]
+            },
+            '2020': {
+                title: '商业载人航天时代',
+                year: '2020',
+                country: '美国',
+                spacecraft: '龙飞船 (Crew Dragon)',
+                person: 'SpaceX团队',
+                personTitle: 'SpaceX / NASA',
+                avatar: '🚀',
+                description: '2020年5月30日,SpaceX的Crew Dragon龙飞船从肯尼迪航天中心发射升空,搭载两名NASA宇航员道格·赫尔利和鲍勃·本肯前往国际空间站。这是自2011年航天飞机退役后,美国首次从本土发射载人飞船,也是商业航天公司首次执行载人轨道飞行任务,开启了商业载人航天的新时代。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="55" rx="22" ry="28" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="50" cy="30" r="14" stroke="#d4a574" stroke-width="2" fill="none"/><circle cx="50" cy="30" r="8" fill="#d4a574" opacity="0.3"/><path d="M28 50 L15 45" stroke="#d4a574" stroke-width="1.5"/><path d="M72 50 L85 45" stroke="#d4a574" stroke-width="1.5"/><path d="M28 62 L15 70" stroke="#d4a574" stroke-width="1.5"/><path d="M72 62 L85 70" stroke="#d4a574" stroke-width="1.5"/><rect x="40" y="55" width="20" height="20" rx="3" stroke="#d4a574" stroke-width="1" fill="none"/><ellipse cx="50" cy="85" rx="20" ry="5" stroke="#d4a574" stroke-width="1.5" fill="none"/></svg>`,
+                stats: [
+                    { label: '发射时间', value: '2020.5.30' },
+                    { label: '对接时间', value: '31 小时' },
+                    { label: '飞船名称', value: '龙飞船' }
+                ]
+            },
+            '2021': {
+                title: '韦伯望远镜发射',
+                year: '2021',
+                country: '美国/欧洲/加拿大',
+                spacecraft: '詹姆斯·韦伯 (JWST)',
+                person: 'NASA/ESA/CSA',
+                personTitle: '国际合作',
+                avatar: '🔭',
+                description: '2021年12月25日,詹姆斯·韦伯太空望远镜从法属圭亚那库鲁航天中心发射升空。韦伯望远镜是有史以来最大、最强大的太空望远镜,它能够观测到宇宙最早期形成的星系,研究系外行星的大气成分,以及观测太阳系内的天体。韦伯望远镜的镜面直径达6.5米,比哈勃望远镜大近3倍。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="50,20 55,35 70,35 58,45 63,60 50,50 37,60 42,45 30,35 45,35" stroke="#d4a574" stroke-width="1.5" fill="none"/><circle cx="50" cy="75" r="15" stroke="#d4a574" stroke-width="1.5" fill="none"/><ellipse cx="50" cy="75" rx="15" ry="5" stroke="#d4a574" stroke-width="1" fill="none"/><line x1="35" y1="75" x2="20" y2="75" stroke="#d4a574" stroke-width="1.5"/><line x1="65" y1="75" x2="80" y2="75" stroke="#d4a574" stroke-width="1.5"/><rect x="17" y="70" width="6" height="10" stroke="#d4a574" stroke-width="1" fill="none"/><rect x="77" y="70" width="6" height="10" stroke="#d4a574" stroke-width="1" fill="none"/></svg>`,
+                stats: [
+                    { label: '主镜直径', value: '6.5 米' },
+                    { label: '发射日期', value: '2021.12.25' },
+                    { label: '观测波长', value: '可见光-红外' }
+                ]
+            },
+            '2025': {
+                title: '阿尔忒弥斯III登月',
+                year: '2025',
+                country: '美国',
+                spacecraft: '星舰 / SLS (Artemis III)',
+                person: 'NASA / SpaceX',
+                personTitle: '美国宇航局',
+                avatar: '🌙',
+                description: '阿尔忒弥斯III计划将在2025年将宇航员送上月球表面,这将是自1972年阿波罗17号以来人类首次重返月球。任务将包括一名女性宇航员和一名男性宇航员,她们将在月球南极附近的着陆点进行科学实验和资源利用测试。阿尔忒弥斯计划还将为未来的火星任务奠定技术基础。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="55" rx="20" ry="28" stroke="#1a3a5c" stroke-width="2" fill="none"/><circle cx="50" cy="30" r="12" stroke="#1a3a5c" stroke-width="2" fill="none"/><circle cx="50" cy="30" r="5" fill="#1a3a5c" opacity="0.4"/><path d="M30 50 L18 45" stroke="#1a3a5c" stroke-width="1.5"/><path d="M70 50 L82 45" stroke="#1a3a5c" stroke-width="1.5"/><path d="M30 62 L18 70" stroke="#1a3a5c" stroke-width="1.5"/><path d="M70 62 L82 70" stroke="#1a3a5c" stroke-width="1.5"/><rect x="42" y="55" width="16" height="22" stroke="#1a3a5c" stroke-width="1" fill="none"/><ellipse cx="50" cy="83" rx="18" ry="5" stroke="#1a3a5c" stroke-width="1.5" fill="none"/><polygon points="50,15 53,22 47,22" fill="#1a3a5c" opacity="0.6"/><circle cx="15" cy="50" r="3" fill="#1a3a5c"/><circle cx="85" cy="50" r="3" fill="#1a3a5c"/></svg>`,
+                stats: [
+                    { label: '预计发射', value: '2025年' },
+                    { label: '着陆地点', value: '月球南极' },
+                    { label: '任务时长', value: '约1周' }
+                ]
+            },
+            '2030': {
+                title: '火星载人任务',
+                year: '2030',
+                country: '美国/私企',
+                spacecraft: '星舰 (Starship)',
+                person: 'SpaceX / NASA',
+                personTitle: '多国合作',
+                avatar: '火',
+                description: '人类首次登陆火星的任务预计将在2030年代实现。SpaceX计划使用星舰(Starship)火箭运送人员和物资前往火星,而NASA的阿尔忒弥斯计划也在为深空探索做准备。火星任务将面临诸多挑战,包括长达6-9个月的太空飞行、火星表面的辐射环境、氧气和水的供应等。成功登陆火星将是人类成为多行星物种的历史性一步。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="55" rx="25" ry="35" stroke="#1a3a5c" stroke-width="2" fill="none"/><circle cx="50" cy="25" r="15" stroke="#1a3a5c" stroke-width="2" fill="none"/><circle cx="50" cy="25" r="8" fill="#1a3a5c" opacity="0.3"/><path d="M25 55 L10 50" stroke="#1a3a5c" stroke-width="2"/><path d="M75 55 L90 50" stroke="#1a3a5c" stroke-width="2"/><path d="M25 65 L10 75" stroke="#1a3a5c" stroke-width="2"/><path d="M75 65 L90 75" stroke="#1a3a5c" stroke-width="2"/><rect x="40" y="55" width="20" height="25" rx="3" stroke="#1a3a5c" stroke-width="1.5" fill="none"/><ellipse cx="50" cy="85" rx="22" ry="6" stroke="#1a3a5c" stroke-width="1.5" fill="none"/><circle cx="50" cy="95" r="8" stroke="#1a3a5c" stroke-width="1" fill="none" opacity="0.5"/></svg>`,
+                stats: [
+                    { label: '预计时间', value: '2030年代' },
+                    { label: '飞行时长', value: '6-9 个月' },
+                    { label: '距离', value: '2.25亿公里' }
+                ]
+            },
+            '2035': {
+                title: '月球基地建设',
+                year: '2035',
+                country: '国际',
+                spacecraft: '月球门户 (Lunar Gateway)',
+                person: '国际合作',
+                personTitle: '多国航天机构',
+                avatar: '🏠',
+                description: '在阿尔忒弥斯计划的框架下,国际社会计划在2035年前后在月球建立永久性基地。月球门户(Lunar Gateway)空间站将作为往返月球表面的中转站,而月球表面的基地将支持长期的科学实验、资源利用(利用月球水冰产生氧气和燃料)以及为更远的深空任务做准备。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="70" cy="30" r="20" stroke="#1a3a5c" stroke-width="1.5" fill="none"/><circle cx="70" cy="30" r="15" stroke="#1a3a5c" stroke-width="1" fill="none" opacity="0.5"/><rect x="20" y="40" width="40" height="30" rx="5" stroke="#1a3a5c" stroke-width="2" fill="none"/><rect x="25" y="45" width="12" height="10" stroke="#1a3a5c" stroke-width="1" fill="none"/><rect x="43" y="45" width="12" height="10" stroke="#1a3a5c" stroke-width="1" fill="none"/><line x1="30" y1="60" x2="30" y2="75" stroke="#1a3a5c" stroke-width="1.5"/><line x1="50" y1="60" x2="50" y2="75" stroke="#1a3a5c" stroke-width="1.5"/><line x1="20" y1="55" x2="10" y2="55" stroke="#1a3a5c" stroke-width="1.5"/><line x1="60" y1="55" x2="70" y2="55" stroke="#1a3a5c" stroke-width="1.5"/></svg>`,
+                stats: [
+                    { label: '预计时间', value: '2035年' },
+                    { label: '位置', value: '月球轨道/表面' },
+                    { label: '目标', value: '永久居住' }
+                ]
+            },
+            '2040': {
+                title: '木卫二探索',
+                year: '2040',
+                country: '美国/欧洲',
+                spacecraft: '欧罗巴快船 (Europa Clipper)',
+                person: 'NASA / ESA',
+                personTitle: '美国/欧洲宇航局',
+                avatar: '🪐',
+                description: '木卫二(Europa)是木星的第四大卫星,其冰层下存在着巨大的液态海洋,被认为是太阳系中最有可能存在地外生命的地方之一。NASA和ESA计划在2040年代发射专门的探测器,对木卫二进行详细探测,包括分析其海洋成分、寻找有机分子以及评估其宜居性。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="30" stroke="#1a3a5c" stroke-width="2" fill="none"/><circle cx="50" cy="50" r="22" stroke="#1a3a5c" stroke-width="1" fill="none" opacity="0.6"/><ellipse cx="50" cy="50" rx="30" ry="10" stroke="#1a3a5c" stroke-width="1" fill="none"/><ellipse cx="50" cy="50" rx="30" ry="18" stroke="#1a3a5c" stroke-width="1" fill="none" opacity="0.3"/><circle cx="35" cy="40" r="4" stroke="#1a3a5c" stroke-width="1" fill="none"/><circle cx="65" cy="55" r="3" stroke="#1a3a5c" stroke-width="1" fill="none"/><circle cx="40" cy="65" r="2" stroke="#1a3a5c" stroke-width="1" fill="none"/></svg>`,
+                stats: [
+                    { label: '目标天体', value: '木卫二' },
+                    { label: '距离地球', value: '7.8亿公里' },
+                    { label: '海洋深度', value: '100+ km' }
+                ]
+            },
+            '2050': {
+                title: '星际探索时代',
+                year: '2050',
+                country: '人类',
+                spacecraft: '突破星尘 (Breakthrough Starshot)',
+                person: '人类文明',
+                personTitle: '全人类',
+                avatar: '⭐',
+                description: '2050年以后,人类有望开始真正的星际探索。突破计划(Breakthrough Initiatives)等项目正在研究利用激光推进的纳米探测器前往比邻星的可能性。虽然这些技术仍处于理论阶段,但它们代表着人类向星际空间扩展的长远愿景。未来,人类可能成为真正的星际物种,在多个恒星系统中建立文明。',
+                svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="50" r="3" fill="#1a3a5c"/><circle cx="30" cy="45" r="2" fill="#1a3a5c" opacity="0.7"/><circle cx="25" cy="60" r="1.5" fill="#1a3a5c" opacity="0.5"/><polygon points="50,50 60,45 70,50 60,55" stroke="#1a3a5c" stroke-width="1.5" fill="none"/><line x1="60" y1="50" x2="80" y2="50" stroke="#1a3a5c" stroke-width="1" stroke-dasharray="2,2"/><circle cx="80" cy="50" r="8" stroke="#1a3a5c" stroke-width="1.5" fill="none"/><circle cx="80" cy="50" r="4" fill="#1a3a5c" opacity="0.3"/><text x="75" y="65" font-size="6" fill="#1a3a5c">Proxima</text></svg>`,
+                stats: [
+                    { label: '目标', value: '比邻星' },
+                    { label: '距离', value: '4.24光年' },
+                    { label: '技术', value: '激光推进' }
+                ]
+            }
+        };
+
+        // Starfield Generation
+        function createStarfield() {
+            const starfield = document.getElementById('starfield');
+            const starCount = 200;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 2 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                starfield.appendChild(star);
+            }
+        }
+
+        // Typing Effect
+        function typingEffect() {
+            const text = "太空漫游";
+            const element = document.getElementById('title-text');
+            let index = 0;
+
+            function type() {
+                if (index < text.length) {
+                    element.textContent += text.charAt(index);
+                    index++;
+                    setTimeout(type, 200);
+                }
+            }
+
+            setTimeout(type, 500);
+        }
+
+        // Scroll Animation
+        function handleScrollAnimation() {
+            const items = document.querySelectorAll('.timeline-item');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.2,
+                rootMargin: '0px 0px -100px 0px'
+            });
+
+            items.forEach(item => observer.observe(item));
+
+            // Fade in sections
+            const fadeSections = document.querySelectorAll('.fade-in-section');
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            fadeSections.forEach(section => fadeObserver.observe(section));
+        }
+
+        // Modal Functions
+        function openModal(year) {
+            const data = eventData[year];
+            if (!data) return;
+
+            document.getElementById('modal-year').textContent = data.year;
+            document.getElementById('modal-country').textContent = data.country;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-spacecraft').textContent = data.spacecraft;
+            document.getElementById('modal-person-name').textContent = data.person;
+            document.getElementById('modal-person-title').textContent = data.personTitle;
+            document.getElementById('modal-avatar').textContent = data.avatar;
+            document.getElementById('modal-description').textContent = data.description;
+            document.getElementById('modal-image').innerHTML = data.svg;
+
+            const statsContainer = document.getElementById('modal-stats');
+            statsContainer.innerHTML = '';
+            if (data.stats) {
+                data.stats.forEach(stat => {
+                    const statItem = document.createElement('div');
+                    statItem.className = 'stat-item';
+                    statItem.innerHTML = `
+                        <div class="stat-label">${stat.label}</div>
+                        <div class="stat-value">${stat.value}</div>
+                    `;
+                    statsContainer.appendChild(statItem);
+                });
+            }
+
+            document.getElementById('modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            createStarfield();
+            typingEffect();
+            handleScrollAnimation();
+
+            // Card click events
+            document.querySelectorAll('.event-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const year = card.closest('.timeline-item').dataset.year;
+                    openModal(year);
+                });
+            });
+
+            // Modal close
+            document.getElementById('modal-close').addEventListener('click', closeModal);
+            document.getElementById('modal').addEventListener('click', (e) => {
+                if (e.target === e.currentTarget) closeModal();
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+
+            // Navigation dots
+            const navDots = document.querySelectorAll('.nav-dot');
+            navDots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const section = dot.dataset.section;
+                    document.getElementById(section).scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // Update nav dots on scroll
+            window.addEventListener('scroll', () => {
+                const sections = ['past', 'present', 'future'];
+                const scrollPos = window.scrollY + window.innerHeight / 2;
+
+                sections.forEach((section, index) => {
+                    const element = document.getElementById(section);
+                    if (element) {
+                        const top = element.offsetTop;
+                        const bottom = top + element.offsetHeight;
+                        if (scrollPos >= top && scrollPos < bottom) {
+                            navDots.forEach(d => d.classList.remove('active'));
+                            navDots[index].classList.add('active');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
